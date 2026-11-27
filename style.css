@@ -1,19 +1,62 @@
 body {
-    text-align: center;
+    margin: 0;
+    padding: 1.5rem 1rem;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-video {
-    width: 0px;
-    height: 0px;
+main {
+    max-width: 960px;
 }
 
-table {
-    width: auto;
-    margin: auto;
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
 }
 
-tr,
-td {
-    border: 0px;
-    text-align: center;
+.status {
+    min-height: 1.5rem;
+    color: #555;
+}
+
+#video {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#c1 {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    background: #000;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.control {
+    min-width: 180px;
+}
+
+.control-label,
+.control label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+output {
+    font-weight: 700;
+}
+
+.range-field {
+    margin: 0;
 }
