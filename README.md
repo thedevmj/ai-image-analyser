@@ -24,11 +24,11 @@ Then open the address shown (usually `http://localhost:3000`) and allow camera a
 ## Usage
 
 1. Allow camera access when prompted.
-2. Wait for the model to load and the **AI** switch to become enabled.
-3. Toggle AI on to draw detections, and use the **FPS** slider to balance responsiveness and CPU usage.
+2. Wait for the model to load and the **AI overlay** switch to become enabled.
+3. Toggle detection on, tune the **frame rate** and **minimum confidence**, then read the live detections list.
+4. Use **Save snapshot** to download the annotated frame. Everything runs on your device.
 
 ## Built with
 
 - HTML, CSS and vanilla JavaScript
 - [ml5.js](https://ml5js.org/) with the COCO-SSD model
-- [Materialize CSS](https://materializecss.com/)

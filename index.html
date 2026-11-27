@@ -5,57 +5,95 @@
   <title>AI Image Analyser</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080b10">
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
 </head>
 
 <body>
-  <main class="container">
-    <h1>AI Image Analyser</h1>
-    <p id="status" class="status" role="status" aria-live="polite">Loading the detection model…</p>
-
-    <button type="button" id="retry" class="btn-flat waves-effect" hidden>Retry camera</button>
-
-    <video playsinline autoplay muted id="video" aria-hidden="true"></video>
-    <canvas id="c1" aria-label="Live camera view with detected objects"></canvas>
-
-    <div class="controls">
-      <div class="control">
-        <span class="control-label">AI overlay</span>
-        <div class="switch">
-          <label>
-            Off
-            <input type="checkbox" id="ai" disabled aria-label="Enable AI detection">
-            <span class="lever"></span>
-            On
-          </label>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Browser Vision Lab</p>
+          <h1>AI Image Analyser</h1>
         </div>
       </div>
+      <p class="privacy-note">Detection runs on this device. No camera frames leave your browser.</p>
+    </header>
 
-      <div class="control">
-        <label for="fps">FPS: <output id="fpsValue" for="fps">50</output></label>
-        <p class="range-field">
+    <div class="workspace">
+      <section class="viewport-section" aria-label="Live camera preview">
+        <div class="viewport-frame">
+          <div class="viewport-bar">
+            <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live preview</span>
+            <span id="resolution" class="mono">—</span>
+          </div>
+
+          <video playsinline autoplay muted id="video" aria-hidden="true"></video>
+          <canvas id="c1" aria-label="Live camera view with detected objects"></canvas>
+
+          <div class="viewport-footer">
+            <span id="objectCount">0 objects</span>
+            <span>COCO-SSD · on-device</span>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <p id="status" class="status" role="status" aria-live="polite" data-state="loading">Loading the detection model…</p>
+          <button type="button" id="retry" class="text-button" hidden>Retry camera</button>
+        </div>
+      </section>
+
+      <aside class="control-rail" aria-label="Detection controls">
+        <section class="control-group">
+          <h2>Detection</h2>
+          <div class="toggle-row">
+            <div>
+              <span class="control-title">AI overlay</span>
+              <span class="control-hint">Draw boxes on live frames</span>
+            </div>
+            <label class="switch" for="ai">
+              <input type="checkbox" id="ai" disabled>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="sr-only">Enable AI detection</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>Tuning</h2>
+          <div class="slider-head">
+            <label for="fps">Frame rate</label>
+            <output id="fpsValue" for="fps" class="mono">50</output>
+          </div>
           <input type="range" id="fps" min="1" max="60" value="50">
-        </p>
-      </div>
 
-      <div class="control">
-        <label for="minConfidence">Min confidence: <output id="confidenceValue" for="minConfidence">50%</output></label>
-        <p class="range-field">
+          <div class="slider-head slider-spaced">
+            <label for="minConfidence">Min confidence</label>
+            <output id="confidenceValue" for="minConfidence" class="mono">50%</output>
+          </div>
           <input type="range" id="minConfidence" min="0" max="95" value="50">
-        </p>
-      </div>
+        </section>
 
-      <div class="control">
-        <button type="button" id="snapshot" class="btn waves-effect" disabled>Save image</button>
-      </div>
+        <section class="control-group">
+          <button type="button" id="snapshot" class="primary-button" disabled>Save snapshot</button>
+        </section>
+
+        <section class="control-group">
+          <h2>Detections <span id="detectionCount" class="count">0</span></h2>
+          <ul id="detectionList" class="detection-list">
+            <li class="empty">Waiting for detection…</li>
+          </ul>
+        </section>
+      </aside>
     </div>
   </main>
 
   <script src="utils.js"></script>
   <script src="video.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 </body>
 
 </html>

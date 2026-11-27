@@ -30,6 +30,8 @@ Static browser app for real-time camera object detection using ml5.js COCO-SSD. 
 - Sized the canvas from video dimensions with a cap instead of `window.screen`.
 - Added confidence threshold, live status messages, snapshot download, and camera cleanup on unload.
 - Moved inline model setup into `video.js` and extracted pure helpers into `utils.js`.
+- Rebuilt the UI as a dark instrument panel: dominant live viewport, control rail, live detections list, confidence meters, HUD readouts, and explicit loading/error/ready states.
+- Removed the Materialize dependency; styling is now local CSS with purpose-named tokens (`--accent` for controls, `--detect` for detection overlays).
 
 ## Conventions
 
