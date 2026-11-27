@@ -1,33 +1,34 @@
-# 🤖 ai-object-detection
-## 👋 About this project
-This is a web AI object detection. You can use it in your web browser. This web application uses the camera of your device to detect objects.
+# AI Image Analyser
 
-## ⚙️ Features
+Real-time object detection in the browser using your device camera. A COCO-SSD model runs locally in the page and draws labelled bounding boxes with confidence scores over the live video feed.
 
-- ✅ Toggle switch to turn AI on or off
-- ✅ Range slider to control frame rate
+## Features
 
-## 🖼️ Images
-<a href="https://ibb.co/JCNgfJr"><img src="https://i.ibb.co/3kwQDZS/preview-combined.jpg" alt="preview-combined" width="100%"></a>
+- Live detection with labelled boxes and confidence scores
+- Switch to turn the AI overlay on or off
+- Slider to control the processing frame rate
+- Front or rear camera support on desktop and mobile
 
-## 💪 Try it
-If you are not convinced yet just try it out here: https://object-detection.ai.woody.pizza/
+## Getting started
 
-## 🌐 Multiple browser support
-Probably this will work with the most browsers, but here is a list which browsers I have tested: 
+This is a static site with no build step. Browsers only allow camera access on secure origins, so serve the files from `localhost` instead of opening `index.html` directly.
 
-|      Browser      | supported |
-|:-----------------:|:---------:|
-|      Firefox      |     ✅     |
-|      Chrome       |     ✅     |
-|        Edge       |     ✅     |
-| Internet Explorer |     ❌     |
+With Node.js:
 
-| Mobile Browser | supported |
-|:--------------:|:---------:|
-|     Firefox    |     ✅     |
-|     Chrome     |     ✅     |
+```bash
+npx serve .
+```
 
-## ✌️ Credits
-- [Materialize](https://materializecss.com/)
-- [ml5js](https://ml5js.org/)
+Then open the address shown (usually `http://localhost:3000`) and allow camera access.
+
+## Usage
+
+1. Allow camera access when prompted.
+2. Wait for the model to load and the **AI** switch to become enabled.
+3. Toggle AI on to draw detections, and use the **FPS** slider to balance responsiveness and CPU usage.
+
+## Built with
+
+- HTML, CSS and vanilla JavaScript
+- [ml5.js](https://ml5js.org/) with the COCO-SSD model
+- [Materialize CSS](https://materializecss.com/)
